@@ -1,1 +1,67 @@
+name: Yavuz Auto APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yavuz-auto-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Yavuz Auto APK (arm64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare wrapper
+        run: chmod +x ./gradlew
+
+      - name: Build Yavuz Auto APK
+        env:
+          NO_GS: 'true'
+        run: |
+          ./gradlew :fermata:packageAutoReleaseUniversalApk \
+            -PABI=arm64-v8a \
+            '-PAPP_NAME=Yavuz Auto' \
+            -PAPP_ID_SFX=.yavuzauto \
+            --build-cache --stacktrace
+
+      - name: Locate APKs
+        run: |
+          mkdir -p dist
+          find fermata/build/outputs/apk_from_bundle/autoRelease \
+            -type f -name '*.apk' -exec cp '{}' dist/ ';'
+          test -n "$(find dist -maxdepth 1 -type f -name '*.apk' -print -quit)"
+          ls -lh dist/
+
+      - name: Upload Yavuz Auto APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Yavuz-Auto-arm64-${{ github.run_number }}
+          path: dist/*.apk
+          if-no-files-found: error
+          retention-days: 30
 
