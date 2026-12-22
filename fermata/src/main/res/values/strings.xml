@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name_mobile_release" translatable="false">Yavuz Auto</string>
+    <string name="app_name_mobile_release" translatable="false">Yavuz Auyto</string>
     <string name="app_name_auto_release" translatable="false">Yavuz Auto</string>
     <string name="app_name_mobile_debug" translatable="false">Debug Yavuz Auto</string>
     <string name="app_name_auto_debug" translatable="false">Debug Yavuz Auto</string>
