@@ -1,4 +1,4 @@
-</layer-list> xmlns:android="http://schemas.android.com/apk/res/android">
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@drawable/fermata_bg" />
     <item android:drawable="@drawable/copilot_image_1797947263480" />
 </layer-list>
